@@ -30,14 +30,18 @@ export function Picture({ name, alt, widths, width, height, sizes, priority }: P
   );
 }
 
-export function Screenshot(props: {
+type ScreenshotProps = {
   name: string;
   alt: string;
   sizes: string;
   priority?: boolean;
-}) {
+  /** Shared by the home page and case study, so the image travels between them. */
+  transitionName?: string;
+};
+
+export function Screenshot({ transitionName, ...props }: ScreenshotProps) {
   return (
-    <div className="shot">
+    <div className="shot" style={{ viewTransitionName: transitionName }}>
       <Picture {...props} widths={[640, 1080, 1600]} width={1600} height={800} />
     </div>
   );

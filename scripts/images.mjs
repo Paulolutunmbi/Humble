@@ -36,9 +36,8 @@ async function processShot(name) {
 
 await Promise.all(shots.map(processShot));
 
-// Portrait: 4:5 crop, black and white.
+// Portrait: 4:5 crop, original colours.
 const portrait = await sharp("images-src/portrait.jpg")
   .extract({ left: 212, top: 190, width: 1000, height: 1250 })
-  .grayscale()
   .toBuffer();
 await write(sharp(portrait), "portrait", [480, 960]);

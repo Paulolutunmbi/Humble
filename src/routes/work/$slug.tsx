@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { External } from "@/components/layout";
 import { Screenshot } from "@/components/picture";
 import { leadProjects } from "@/data/projects";
+import { reveal } from "@/reveal";
 import { seo } from "@/seo";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -60,15 +61,16 @@ function CaseStudy() {
           alt={project.imageAlt}
           sizes="(max-width: 1280px) 92vw, 1180px"
           priority
+          transitionName={`shot-${project.slug}`}
         />
       </div>
 
-      <section className="wrap split">
+      <section ref={reveal} className="wrap split">
         <h2>Why I built it</h2>
         <p className="lede">{project.why}</p>
       </section>
 
-      <section className="wrap split">
+      <section ref={reveal} className="wrap split">
         <h2>What I built</h2>
         <div className="stack">
           {project.built.map(({ title, text }) => (
@@ -81,7 +83,7 @@ function CaseStudy() {
       </section>
 
       {project.flow && (
-        <section className="wrap split">
+        <section ref={reveal} className="wrap split">
           <h2>{project.flow.label}</h2>
           <ol className="flow">
             {project.flow.steps.map((step) => (
@@ -92,7 +94,7 @@ function CaseStudy() {
       )}
 
       {project.pendingShots && (
-        <section className="wrap split">
+        <section ref={reveal} className="wrap split">
           <h2>Inside the app</h2>
           <div className="pending-grid">
             {project.pendingShots.map((shot) => (
@@ -105,7 +107,7 @@ function CaseStudy() {
         </section>
       )}
 
-      <section className="wrap split">
+      <section ref={reveal} className="wrap split">
         <h2>Stack</h2>
         <dl className="rows">
           {project.stack.map(({ area, items }) => (
@@ -118,7 +120,7 @@ function CaseStudy() {
       </section>
 
       {project.limits && (
-        <section className="wrap split">
+        <section ref={reveal} className="wrap split">
           <h2>Limits</h2>
           <div className="stack">
             {project.limits.map((limit) => (
@@ -129,7 +131,7 @@ function CaseStudy() {
       )}
 
       {project.closing && (
-        <section className="wrap split">
+        <section ref={reveal} className="wrap split">
           <h2>What it gave me</h2>
           <p>{project.closing}</p>
         </section>

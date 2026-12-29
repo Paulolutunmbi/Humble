@@ -6,7 +6,8 @@ export const getRouter = () =>
   createRouter({
     routeTree,
     scrollRestoration: true,
+    scrollRestorationBehavior: "instant",
     defaultPreload: "intent",
-    // A short cross-fade between pages. styles.css turns it off for reduced motion.
-    defaultViewTransition: true,
+    // Animate between pages, not between sections of the same page. The motion is in styles.css.
+    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ["page"] : false) },
   });

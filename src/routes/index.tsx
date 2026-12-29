@@ -13,19 +13,20 @@ import {
   training,
   type Entry,
 } from "@/data/site";
+import { reveal } from "@/reveal";
 import { seo } from "@/seo";
 
 const description =
-  "Paul Olutunmbi is a 300 Level Computer Science student at LAUTECH who builds full-stack software. See NOMI, Crypto-Vault, Glimpse and more.";
+  "Paul Olutunmbi is a Computer Science undergraduate at LAUTECH who builds full-stack software. See NOMI, Crypto-Vault, Glimpse and more.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     ...seo({
-      title: "Paul Olutunmbi, Computer Science student and full-stack developer",
+      title: "Paul Olutunmbi, Computer Science undergraduate and full-stack developer",
       description,
       path: "/",
-      image: "/og/home.png",
-      imageAlt: "Paul Olutunmbi, Computer Science student at LAUTECH",
+      image: "/og/home.jpg",
+      imageAlt: "Paul Olutunmbi, Computer Science undergraduate at LAUTECH",
     }),
     scripts: [
       {
@@ -63,8 +64,14 @@ function ProjectLinks({ project }: { project: Project }) {
 
 function LeadProject({ project }: { project: Project }) {
   return (
-    <article className={`lead lead-${project.slug}`}>
-      <div className="lead-image">
+    <article ref={reveal} className={`lead lead-${project.slug}`}>
+      <Link
+        to="/work/$slug"
+        params={{ slug: project.slug }}
+        className="lead-image"
+        aria-label={`${project.name} case study`}
+        tabIndex={-1}
+      >
         <Screenshot
           name={project.image}
           alt={project.imageAlt}
@@ -73,8 +80,9 @@ function LeadProject({ project }: { project: Project }) {
               ? "(max-width: 1280px) 92vw, 1180px"
               : "(max-width: 860px) 92vw, 690px"
           }
+          transitionName={`shot-${project.slug}`}
         />
-      </div>
+      </Link>
       <div className="lead-text">
         <h3>{project.name}</h3>
         <p className="lede">{project.summary}</p>
@@ -128,7 +136,7 @@ function Home() {
     <>
       <section className="hero wrap">
         <div className="hero-text">
-          <h1>I’m Paul Olutunmbi, a 300 Level Computer Science student at LAUTECH.</h1>
+          <h1>I’m Paul Olutunmbi, a Computer Science undergraduate at LAUTECH.</h1>
           <p className="lede">
             I build full-stack software, and I’m learning the systems underneath it.
           </p>
@@ -170,12 +178,20 @@ function Home() {
         <h2 id="smaller-title">Smaller solo projects</h2>
         <div className="smaller">
           {smallerProjects.map((project) => (
-            <article key={project.slug}>
-              <Screenshot
-                name={project.image}
-                alt={project.imageAlt}
-                sizes="(max-width: 860px) 92vw, 380px"
-              />
+            <article key={project.slug} ref={reveal}>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.name} live site (opens in a new tab)`}
+                tabIndex={-1}
+              >
+                <Screenshot
+                  name={project.image}
+                  alt={project.imageAlt}
+                  sizes="(max-width: 860px) 92vw, 380px"
+                />
+              </a>
               <div>
                 <h3>{project.name}</h3>
                 <p>{project.summary}</p>
@@ -197,12 +213,12 @@ function Home() {
         </div>
       </section>
 
-      <section className="wrap split" aria-labelledby="other-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="other-title">
         <h2 id="other-title">Team and infrastructure work</h2>
         <EntryList entries={otherWork} />
       </section>
 
-      <section id="about" className="wrap about" aria-labelledby="about-title">
+      <section ref={reveal} id="about" className="wrap about" aria-labelledby="about-title">
         <h2 id="about-title">
           I started with what you can see. Now I’m learning what makes it work.
         </h2>
@@ -233,7 +249,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="wrap split" aria-labelledby="education-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
         <div>
           <h3>B.Sc. Computer Science</h3>
@@ -242,11 +258,16 @@ function Home() {
             <br />
             Faculty of Computing and Informatics
           </p>
-          <p className="muted">300 Level, expected 2028</p>
+          <p className="muted">Expected 2028</p>
         </div>
       </section>
 
-      <section id="experience" className="wrap split" aria-labelledby="experience-title">
+      <section
+        ref={reveal}
+        id="experience"
+        className="wrap split"
+        aria-labelledby="experience-title"
+      >
         <h2 id="experience-title">Experience</h2>
         <div className="stack">
           <h3>SIWES Intern, IT / Software &amp; DevOps</h3>
@@ -265,12 +286,12 @@ function Home() {
         </div>
       </section>
 
-      <section className="wrap split" aria-labelledby="labs-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="labs-title">
         <h2 id="labs-title">Learning labs</h2>
         <EntryList entries={labs} />
       </section>
 
-      <section className="wrap split" aria-labelledby="leadership-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="leadership-title">
         <h2 id="leadership-title">Leadership and service</h2>
         <ul className="records">
           {leadership.map(({ role, where, when }) => (
@@ -283,7 +304,7 @@ function Home() {
         </ul>
       </section>
 
-      <section className="wrap split" aria-labelledby="training-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="training-title">
         <h2 id="training-title">Training and certificates</h2>
         <div>
           <ul className="records">
@@ -301,7 +322,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="wrap split" aria-labelledby="skills-title">
+      <section ref={reveal} className="wrap split" aria-labelledby="skills-title">
         <h2 id="skills-title">What I work with</h2>
         <div>
           <p>

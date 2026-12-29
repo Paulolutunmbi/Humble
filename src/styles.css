@@ -8,6 +8,7 @@
   --color-oxblood: #7a1f2b;
   --color-stone: #5e5952;
   --color-rule: #dcd7ce;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Schibsted Grotesk Variable", Arial, sans-serif;
 }
@@ -48,18 +49,36 @@
     max-width: 65ch;
     text-wrap: pretty;
   }
+  /* Links: a hairline at rest, and an oxblood line that draws across on hover. Both are solid
+     colours; background layers are used because text-decoration can't change length. */
   a {
-    text-decoration: underline;
-    text-decoration-color: var(--color-stone);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
+    --rest: var(--color-stone);
+    text-decoration: none;
+    background-image:
+      linear-gradient(var(--color-oxblood), var(--color-oxblood)),
+      linear-gradient(var(--rest), var(--rest));
+    background-origin: content-box;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size:
+      0 2px,
+      100% 1px;
     transition:
-      color 160ms,
-      text-decoration-color 160ms;
+      color 280ms var(--ease),
+      background-size 280ms var(--ease);
   }
-  a:hover {
-    color: var(--color-oxblood);
-    text-decoration-color: currentColor;
+  a:focus-visible {
+    background-size:
+      100% 2px,
+      100% 1px;
+  }
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-oxblood);
+      background-size:
+        100% 2px,
+        100% 1px;
+    }
   }
   :focus-visible {
     outline: 2px solid var(--color-oxblood);
@@ -95,21 +114,31 @@
   padding-block: 0.375rem;
 }
 .primary-link {
+  --rest: var(--color-oxblood);
   color: var(--color-oxblood);
-  text-decoration-color: currentColor;
   font-weight: 600;
 }
+/* The oxblood fill sweeps in from the left. */
 .button {
-  background: var(--color-ink);
+  background-color: var(--color-ink);
+  background-image: linear-gradient(var(--color-oxblood), var(--color-oxblood));
+  background-origin: border-box;
+  background-size: 0 100%;
   color: var(--color-paper);
-  text-decoration: none;
+  transition:
+    background-size 320ms var(--ease),
+    transform 160ms var(--ease);
 }
 .inline-links .button {
   padding: 0.625rem 1.25rem;
 }
-.button:hover {
-  background: var(--color-oxblood);
+.button:hover,
+.button:focus-visible {
+  background-size: 100% 100%;
   color: var(--color-paper);
+}
+.button:active {
+  transform: scale(0.97);
 }
 .hero-text .inline-links {
   align-items: center;
@@ -131,6 +160,9 @@
 
 /* Header */
 .site-header {
+  position: relative;
+  z-index: 5;
+  view-transition-name: site-header;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -138,16 +170,14 @@
   padding-block: 1.5rem;
 }
 .site-header a {
-  text-decoration-color: transparent;
+  --rest: transparent;
 }
-.site-header a:hover {
-  text-decoration-color: currentColor;
-}
+
 .wordmark {
   font: 500 1.375rem/1.4 var(--font-serif);
   padding-block: 0.375rem;
 }
-.site-header nav {
+.site-header nav > div {
   display: flex;
   gap: 2rem;
 }
@@ -213,7 +243,23 @@ main .split + .split {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 600ms var(--ease);
+}
+.lead-image,
+.smaller article > a {
+  display: block;
+  background: none;
+}
+@media (hover: hover) {
+  .shot {
+    transition: border-color 300ms var(--ease);
+  }
+  a:hover > .shot {
+    border-color: var(--color-oxblood);
+  }
+  a:hover > .shot img {
+    transform: scale(1.035);
+  }
 }
 
 /* Home: lead projects, each with its own composition */
@@ -234,9 +280,7 @@ main .split + .split {
 .lead-text > * + * {
   margin-top: 1rem;
 }
-.lead:hover .shot img {
-  transform: scale(1.012);
-}
+
 .lead-nomi .lead-image {
   grid-column: 1 / -1;
 }
@@ -288,7 +332,7 @@ main .split + .split {
   border-top: 1px solid var(--color-rule);
   padding-block: 2rem;
 }
-.smaller .shot {
+.smaller article > a {
   align-self: start;
 }
 .smaller article > div > * + *,
@@ -432,12 +476,14 @@ p + .rows {
   max-width: 20em;
 }
 .contact .email {
+  --rest: var(--color-oxblood);
   display: inline-block;
   margin-block: 1.5rem;
+  padding-bottom: 0.1em;
+  background-origin: border-box;
   color: var(--color-oxblood);
   font: 400 clamp(1.3125rem, 0.6rem + 3.4vw, 3rem) / 1.2 var(--font-serif);
   letter-spacing: -0.012em;
-  text-decoration-color: currentColor;
 }
 .site-footer {
   display: flex;
@@ -464,21 +510,57 @@ p + .rows {
   .menu-toggle {
     display: block;
   }
+  /* The menu opens over the page, so nothing underneath jumps. */
   .site-header nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 0.75rem;
-    border-top: 1px solid var(--color-rule);
+    position: absolute;
+    inset: 100% -1.25rem auto;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    background: var(--color-paper);
+    transition:
+      grid-template-rows 360ms var(--ease),
+      visibility 360ms;
   }
   .site-header nav[data-open="true"] {
-    display: flex;
+    grid-template-rows: 1fr;
+    visibility: visible;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .site-header nav > div {
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 1.25rem;
   }
   .site-header nav a {
-    padding-block: 0.75rem;
-    border-bottom: 1px solid var(--color-rule);
-    font: 400 1.375rem/1.4 var(--font-serif);
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--color-rule);
+    background: none;
+    font: 400 1.5rem/1.4 var(--font-serif);
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 240ms var(--ease),
+      transform 360ms var(--ease);
+  }
+  .site-header nav[data-open="true"] a {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i, 0) * 35ms);
+  }
+  .site-header nav a:nth-child(2) {
+    --i: 1;
+  }
+  .site-header nav a:nth-child(3) {
+    --i: 2;
+  }
+  .site-header nav a:nth-child(4) {
+    --i: 3;
+  }
+  .site-header nav a:nth-child(5) {
+    --i: 4;
   }
   .hero,
   .split,
@@ -507,6 +589,107 @@ p + .rows {
   }
 }
 
+/* Motion. One easing curve throughout, and everything settles in about a second. */
+
+/* Home entrance: text rises in turn while the portrait uncovers. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+.hero-text > * {
+  animation: rise 700ms var(--ease) backwards;
+}
+.hero-text > :nth-child(2) {
+  animation-delay: 110ms;
+}
+.hero-text > :nth-child(3) {
+  animation-delay: 220ms;
+}
+.hero-portrait {
+  overflow: hidden;
+  animation: uncover 850ms var(--ease) backwards;
+}
+.hero-portrait img {
+  animation: settle 850ms var(--ease) backwards;
+}
+
+/* Scroll reveals. src/reveal.ts sets "waiting" below the fold, then "shown". */
+[data-reveal="shown"] > * {
+  transition:
+    opacity 650ms var(--ease),
+    transform 650ms var(--ease),
+    clip-path 800ms var(--ease);
+}
+[data-reveal="shown"] > :nth-child(2) {
+  transition-delay: 90ms;
+}
+[data-reveal="shown"] > :nth-child(n + 3) {
+  transition-delay: 180ms;
+}
+[data-reveal="waiting"]:not(:focus-within) > * {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+/* Project images uncover from the top instead of rising. */
+[data-reveal] > .lead-image,
+.smaller [data-reveal] > a {
+  clip-path: inset(0);
+}
+[data-reveal="waiting"]:not(:focus-within) > .lead-image,
+.smaller [data-reveal="waiting"]:not(:focus-within) > a {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+@media print {
+  [data-reveal="waiting"] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Between pages: the old page fades, the new one rises, and a project's image travels to its
+   case study. */
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-old(root) {
+  animation: page-out 180ms ease-out both;
+}
+::view-transition-new(root) {
+  animation: rise 480ms var(--ease) 80ms both;
+}
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease);
+}
+/* Images with no counterpart on the new page leave quickly, so they never ghost over it. */
+::view-transition-old(*):only-child {
+  animation: page-out 120ms ease-out both;
+}
+/* Land on the new page straight away instead of gliding there. */
+html:active-view-transition {
+  scroll-behavior: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -517,16 +700,12 @@ p + .rows {
     transition: none !important;
     animation: none !important;
   }
-  .lead:hover .shot img {
-    transform: none;
+  a:hover > .shot img {
+    transform: none !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 180ms;
 }

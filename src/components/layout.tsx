@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { profiles, site } from "@/data/site";
+import { reveal } from "@/reveal";
 
 const sections = [
   { label: "Work", hash: "work" },
@@ -50,12 +51,14 @@ export function Header() {
         {open ? "Close" : "Menu"}
       </button>
       <nav id="site-nav" aria-label="Main" data-open={open}>
-        {sections.map(({ label, hash }) => (
-          <Link key={hash} to="/" hash={hash} onClick={() => setOpen(false)}>
-            {label}
-          </Link>
-        ))}
-        <a href={site.cv}>Download CV</a>
+        <div>
+          {sections.map(({ label, hash }) => (
+            <Link key={hash} to="/" hash={hash} onClick={() => setOpen(false)}>
+              {label}
+            </Link>
+          ))}
+          <a href={site.cv}>Download CV</a>
+        </div>
       </nav>
     </header>
   );
@@ -63,7 +66,7 @@ export function Header() {
 
 export function Contact() {
   return (
-    <section id="contact" className="contact wrap" aria-labelledby="contact-title">
+    <section ref={reveal} id="contact" className="contact wrap" aria-labelledby="contact-title">
       <h2 id="contact-title">Have a project, an opportunity or something interesting to share?</h2>
       <p>
         <a className="email" href={`mailto:${site.email}`}>

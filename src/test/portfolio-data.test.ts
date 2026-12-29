@@ -39,8 +39,9 @@ describe("Portfolio content", () => {
     const paths = ["/", ...leadProjects.map((p) => `/work/${p.slug}`)];
     expect(sitemap.match(/<loc>/g)).toHaveLength(paths.length);
     for (const path of paths) expect(sitemap).toContain(`<loc>${site.url}${path}</loc>`);
-    for (const name of ["home", ...leadProjects.map((p) => p.slug)]) {
-      expect(existsSync(`public/og/${name}.png`)).toBe(true);
+    expect(existsSync("public/og/home.jpg")).toBe(true);
+    for (const { slug } of leadProjects) {
+      expect(existsSync(`public/og/${slug}.png`)).toBe(true);
     }
   });
 });
