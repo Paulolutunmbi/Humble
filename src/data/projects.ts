@@ -198,8 +198,7 @@ export const smallerProjects: Project[] = [
     stack: [
       {
         area: "Stack",
-        items:
-          "JavaScript, HTML, Tailwind CSS, Firebase Authentication, Firestore, Firebase Storage",
+        items: "JavaScript, HTML, Tailwind CSS, Firebase Authentication, Firestore",
       },
     ],
     status: "Personal project",
