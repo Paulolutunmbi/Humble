@@ -1,16 +1,13 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
+
 import { routeTree } from "./routeTree.gen";
 
-export const getRouter = () => {
-  const queryClient = new QueryClient();
-
-  const router = createRouter({
+export const getRouter = () =>
+  createRouter({
     routeTree,
-    context: { queryClient },
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    scrollRestorationBehavior: "instant",
+    defaultPreload: "intent",
+    // Animate between pages, not between sections of the same page. The motion is in styles.css.
+    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ["page"] : false) },
   });
-
-  return router;
-};

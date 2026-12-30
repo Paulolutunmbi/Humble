@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel build output
+.vercel
+
+# Original photos stay local; optimised copies are in public/images
+new-photos/

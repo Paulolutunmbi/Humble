@@ -6,15 +6,9 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  server: {
-    watch: {
-      // Windows can fail to attach a watcher to screenshots copied into public.
-      ignored: ["**/public/Screenshot *.png"],
-    },
-  },
   plugins: [
     tsConfigPaths(),
-    tanstackStart({ server: { entry: "server" } }),
+    tanstackStart({ prerender: { enabled: true, crawlLinks: true } }),
     viteReact(),
     tailwindcss(),
     nitro(), // for production builds
