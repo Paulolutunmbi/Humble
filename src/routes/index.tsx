@@ -128,7 +128,7 @@ function EntryList({ entries }: { entries: Entry[] }) {
               </p>
             )}
           </div>
-          {photo && <Photo photo={photo} sizes="224px" />}
+          {photo && <Photo photo={photo} sizes="(max-width: 860px) 272px, 224px" />}
         </article>
       ))}
     </div>
@@ -165,7 +165,7 @@ function Home() {
             widths={[480, 960]}
             width={960}
             height={1200}
-            sizes="(max-width: 860px) 60vw, 380px"
+            sizes="(max-width: 860px) 272px, 380px"
             priority
           />
         </div>
@@ -289,7 +289,7 @@ function Home() {
             </p>
             <p>I finished with the IDA Foundation Certificate in DevOps.</p>
           </div>
-          <Photo photo={photos.siwes} sizes="224px" />
+          <Photo photo={photos.siwes} sizes="(max-width: 860px) 272px, 224px" />
         </div>
       </section>
 

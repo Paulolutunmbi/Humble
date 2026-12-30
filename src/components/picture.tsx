@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import type { PhotoData } from "@/data/site";
 import { reveal } from "@/reveal";
 
@@ -51,10 +53,10 @@ export function Screenshot({ transitionName, ...props }: ScreenshotProps) {
 }
 
 export function Photo({ photo, sizes }: { photo: PhotoData; sizes: string }) {
-  const { caption, ...image } = photo;
+  const { caption, focus, ...image } = photo;
   return (
     <figure ref={reveal} className="photo">
-      <div className="photo-frame">
+      <div className="photo-frame" style={{ "--focus": focus } as CSSProperties}>
         <Picture {...image} sizes={sizes} />
       </div>
       <figcaption>{caption}</figcaption>
