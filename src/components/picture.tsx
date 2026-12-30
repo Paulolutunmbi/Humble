@@ -1,3 +1,6 @@
+import type { PhotoData } from "@/data/site";
+import { reveal } from "@/reveal";
+
 type PictureProps = {
   name: string;
   alt: string;
@@ -44,5 +47,17 @@ export function Screenshot({ transitionName, ...props }: ScreenshotProps) {
     <div className="shot" style={{ viewTransitionName: transitionName }}>
       <Picture {...props} widths={[640, 1080, 1600]} width={1600} height={800} />
     </div>
+  );
+}
+
+export function Photo({ photo, sizes }: { photo: PhotoData; sizes: string }) {
+  const { caption, ...image } = photo;
+  return (
+    <figure ref={reveal} className="photo">
+      <div className="photo-frame">
+        <Picture {...image} sizes={sizes} />
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }

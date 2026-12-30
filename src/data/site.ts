@@ -15,11 +15,48 @@ export const profiles = [
   { label: "Instagram", url: "https://www.instagram.com/olutunmbipaul" },
 ];
 
+export type PhotoData = {
+  name: string;
+  alt: string;
+  caption: string;
+  widths: number[];
+  width: number;
+  height: number;
+};
+
+export const photos = {
+  siwes: {
+    name: "siwes",
+    alt: "Paul Olutunmbi in a striped polo shirt, sitting in an office chair with earphones in",
+    caption: "During my SIWES placement at Ibadan Digital Academy, 2026.",
+    widths: [240, 480],
+    width: 480,
+    height: 853,
+  },
+  wepay: {
+    name: "wepay-team",
+    alt: "The three members of the WePay team holding Interswitch gift bags in front of an Interswitch Discovery backdrop",
+    caption: "The WePay team at the Interswitch Discovery Series Hackathon.",
+    widths: [240, 480],
+    width: 480,
+    height: 640,
+  },
+  acoms: {
+    name: "acoms",
+    alt: "Eleven people standing in a row in a wood-panelled hall at the ACOMS inauguration",
+    caption: "At the ACOMS inauguration.",
+    widths: [640, 1280],
+    width: 1280,
+    height: 720,
+  },
+} satisfies Record<string, PhotoData>;
+
 export type Entry = {
   title: string;
   meta?: string;
   text: string;
   links?: { label: string; url: string }[];
+  photo?: PhotoData;
 };
 
 /** Work done with other people, or outside application development. */
@@ -29,6 +66,7 @@ export const otherWork: Entry[] = [
     meta: "Hackathon project, team of three",
     text: "A platform concept for the Nigerian market that makes group collections and limited-run sales simpler and more transparent. We were first runner-up at the Interswitch Discovery Series Hackathon at LAUTECH, and the team was selected for an eight-week incubator programme.",
     links: [{ label: "Hackathon result", url: "https://lnkd.in/p/d-haqKUd" }],
+    photo: photos.wepay,
   },
   {
     title: "EventNest",

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { leadProjects, smallerProjects } from "@/data/projects";
-import { site } from "@/data/site";
+import { photos, site } from "@/data/site";
 
 const all = [...leadProjects, ...smallerProjects];
 
@@ -24,6 +24,16 @@ describe("Portfolio content", () => {
       for (const width of [640, 1080, 1600]) {
         expect(existsSync(`public/images/${image}-${width}.avif`)).toBe(true);
         expect(existsSync(`public/images/${image}-${width}.webp`)).toBe(true);
+      }
+    }
+  });
+
+  it("has every photo file, with alt text and a caption", () => {
+    for (const { name, alt, caption, widths } of Object.values(photos)) {
+      expect(alt && caption).toBeTruthy();
+      for (const width of widths) {
+        expect(existsSync(`public/images/${name}-${width}.avif`)).toBe(true);
+        expect(existsSync(`public/images/${name}-${width}.webp`)).toBe(true);
       }
     }
   });

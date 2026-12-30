@@ -336,7 +336,7 @@ main .split + .split {
   align-self: start;
 }
 .smaller article > div > * + *,
-.entries article > * + * {
+.entries article > div > * + * {
   margin-top: 0.625rem;
 }
 .entries article + article {
@@ -344,6 +344,28 @@ main .split + .split {
 }
 .entries h3 + .muted {
   margin-top: 0.125rem;
+}
+
+/* Photos sit beside the text they belong to. */
+.with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.photo figcaption {
+  margin-top: 0.625rem;
+  color: var(--color-stone);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.photo + .records {
+  margin-top: 2rem;
 }
 
 /* Home: about */
@@ -562,6 +584,7 @@ p + .rows {
   .site-header nav a:nth-child(5) {
     --i: 4;
   }
+  .with-photo,
   .hero,
   .split,
   .smaller article {
@@ -572,6 +595,9 @@ p + .rows {
   }
   .hero-portrait {
     width: min(60vw, 18rem);
+  }
+  .with-photo .photo {
+    width: 14rem;
   }
   .lead,
   .about {
@@ -645,12 +671,14 @@ p + .rows {
   opacity: 0;
   transform: translateY(1.75rem);
 }
-/* Project images uncover from the top instead of rising. */
+/* Images uncover from the top instead of rising. */
 [data-reveal] > .lead-image,
+[data-reveal] > .photo-frame,
 .smaller [data-reveal] > a {
   clip-path: inset(0);
 }
 [data-reveal="waiting"]:not(:focus-within) > .lead-image,
+[data-reveal="waiting"]:not(:focus-within) > .photo-frame,
 .smaller [data-reveal="waiting"]:not(:focus-within) > a {
   opacity: 1;
   transform: none;

@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { External } from "@/components/layout";
-import { Picture, Screenshot } from "@/components/picture";
+import { Photo, Picture, Screenshot } from "@/components/picture";
 import { leadProjects, smallerProjects, type Project } from "@/data/projects";
 import {
   labs,
   leadership,
   otherWork,
+  photos,
   profiles,
   site,
   skills,
@@ -110,21 +111,24 @@ function LeadProject({ project }: { project: Project }) {
 function EntryList({ entries }: { entries: Entry[] }) {
   return (
     <div className="entries">
-      {entries.map(({ title, meta, text, links }) => (
-        <article key={title}>
-          <h3>{title}</h3>
-          {meta && <p className="muted">{meta}</p>}
-          <p>{text}</p>
-          {links && (
-            <p className="inline-links">
-              {links.map(({ label, url }) => (
-                <External key={url} href={url}>
-                  <span className="sr-only">{title}: </span>
-                  {label}
-                </External>
-              ))}
-            </p>
-          )}
+      {entries.map(({ title, meta, text, links, photo }) => (
+        <article key={title} className={photo && "with-photo"}>
+          <div>
+            <h3>{title}</h3>
+            {meta && <p className="muted">{meta}</p>}
+            <p>{text}</p>
+            {links && (
+              <p className="inline-links">
+                {links.map(({ label, url }) => (
+                  <External key={url} href={url}>
+                    <span className="sr-only">{title}: </span>
+                    {label}
+                  </External>
+                ))}
+              </p>
+            )}
+          </div>
+          {photo && <Photo photo={photo} sizes="224px" />}
         </article>
       ))}
     </div>
@@ -269,20 +273,23 @@ function Home() {
         aria-labelledby="experience-title"
       >
         <h2 id="experience-title">Experience</h2>
-        <div className="stack">
-          <h3>SIWES Intern, IT / Software &amp; DevOps</h3>
-          <p className="muted">Ibadan Digital Academy, Ibadan. July to October 2026.</p>
-          <p>
-            A three-month industrial training placement covering software development, Linux and
-            cloud and DevOps fundamentals. I worked through labs in Git, Docker, Terraform, Ansible,
-            Kubernetes, Azure and AWS, then completed a capstone deploying a containerised
-            application on Kubernetes.
-          </p>
-          <p>
-            I also did frontend work on the company’s website, and supported students in frontend
-            development classes and introductory Python.
-          </p>
-          <p>I finished with the IDA Foundation Certificate in DevOps.</p>
+        <div className="with-photo">
+          <div className="stack">
+            <h3>SIWES Intern, IT / Software &amp; DevOps</h3>
+            <p className="muted">Ibadan Digital Academy, Ibadan. July to October 2026.</p>
+            <p>
+              A three-month industrial training placement covering software development, Linux and
+              cloud and DevOps fundamentals. I worked through labs in Git, Docker, Terraform,
+              Ansible, Kubernetes, Azure and AWS, then completed a capstone deploying a
+              containerised application on Kubernetes.
+            </p>
+            <p>
+              I also did frontend work on the company’s website, and supported students in frontend
+              development classes and introductory Python.
+            </p>
+            <p>I finished with the IDA Foundation Certificate in DevOps.</p>
+          </div>
+          <Photo photo={photos.siwes} sizes="224px" />
         </div>
       </section>
 
@@ -293,15 +300,18 @@ function Home() {
 
       <section ref={reveal} className="wrap split" aria-labelledby="leadership-title">
         <h2 id="leadership-title">Leadership and service</h2>
-        <ul className="records">
-          {leadership.map(({ role, where, when }) => (
-            <li key={role}>
-              <h3>{role}</h3>
-              <p>{where}</p>
-              {when && <p className="muted">{when}</p>}
-            </li>
-          ))}
-        </ul>
+        <div>
+          <Photo photo={photos.acoms} sizes="(max-width: 860px) 92vw, 745px" />
+          <ul className="records">
+            {leadership.map(({ role, where, when }) => (
+              <li key={role}>
+                <h3>{role}</h3>
+                <p>{where}</p>
+                {when && <p className="muted">{when}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section ref={reveal} className="wrap split" aria-labelledby="training-title">
