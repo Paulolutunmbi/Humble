@@ -22,6 +22,8 @@ export type PhotoData = {
   widths: number[];
   width: number;
   height: number;
+  /** Vertical focus when the photo is framed at 4:5 on small screens. */
+  focus?: string;
 };
 
 export const photos = {
@@ -32,6 +34,7 @@ export const photos = {
     widths: [240, 480],
     width: 480,
     height: 853,
+    focus: "59%",
   },
   wepay: {
     name: "wepay-team",
@@ -40,6 +43,7 @@ export const photos = {
     widths: [240, 480],
     width: 480,
     height: 640,
+    focus: "100%",
   },
   acoms: {
     name: "acoms",

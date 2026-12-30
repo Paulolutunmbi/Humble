@@ -8,6 +8,7 @@
   --color-oxblood: #7a1f2b;
   --color-stone: #5e5952;
   --color-rule: #dcd7ce;
+  --radius-image: 10px;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Schibsted Grotesk Variable", Arial, sans-serif;
@@ -236,6 +237,10 @@ main .split + .split {
 /* Screenshots */
 .shot {
   overflow: hidden;
+  /* Keeps the corners clipped while the image inside zooms, in Safari too. */
+  isolation: isolate;
+  border-radius: var(--radius-image);
+  view-transition-class: shot;
   border: 1px solid var(--color-rule);
   background: #fff;
 }
@@ -352,6 +357,10 @@ main .split + .split {
   grid-template-columns: minmax(0, 1fr) 14rem;
   gap: 1.5rem 2.5rem;
   align-items: start;
+}
+.photo-frame {
+  overflow: hidden;
+  border-radius: var(--radius-image);
 }
 .photo img {
   display: block;
@@ -471,6 +480,7 @@ p + .rows {
   aspect-ratio: 2;
   padding: 1.5rem;
   border: 1px dashed var(--color-stone);
+  border-radius: var(--radius-image);
   text-align: center;
   align-items: center;
 }
@@ -593,11 +603,23 @@ p + .rows {
   .hero {
     gap: 2.5rem;
   }
-  .hero-portrait {
-    width: min(60vw, 18rem);
-  }
+  /* Portraits share one centred 4:5 frame. Each photo's focus keeps every face inside it. */
+  .hero-portrait,
   .with-photo .photo {
-    width: 14rem;
+    width: min(72vw, 17rem);
+    margin-inline: auto;
+  }
+  .with-photo {
+    gap: 2.5rem;
+  }
+  .with-photo .photo img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% var(--focus, 50%);
+  }
+  .photo figcaption {
+    text-align: center;
+    text-wrap: balance;
   }
   .lead,
   .about {
@@ -626,10 +648,10 @@ p + .rows {
 }
 @keyframes uncover {
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 0 0 round var(--radius-image));
   }
   to {
-    clip-path: inset(0);
+    clip-path: inset(0 round var(--radius-image));
   }
 }
 @keyframes settle {
@@ -648,6 +670,7 @@ p + .rows {
 }
 .hero-portrait {
   overflow: hidden;
+  border-radius: var(--radius-image);
   animation: uncover 850ms var(--ease) backwards;
 }
 .hero-portrait img {
@@ -675,14 +698,14 @@ p + .rows {
 [data-reveal] > .lead-image,
 [data-reveal] > .photo-frame,
 .smaller [data-reveal] > a {
-  clip-path: inset(0);
+  clip-path: inset(0 round var(--radius-image));
 }
 [data-reveal="waiting"]:not(:focus-within) > .lead-image,
 [data-reveal="waiting"]:not(:focus-within) > .photo-frame,
 .smaller [data-reveal="waiting"]:not(:focus-within) > a {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 100% 0);
+  clip-path: inset(0 0 100% 0 round var(--radius-image));
 }
 @media print {
   [data-reveal="waiting"] > * {
@@ -708,6 +731,10 @@ p + .rows {
 ::view-transition-group(*) {
   animation-duration: 480ms;
   animation-timing-function: var(--ease);
+}
+::view-transition-group(.shot) {
+  overflow: clip;
+  border-radius: var(--radius-image);
 }
 /* Images with no counterpart on the new page leave quickly, so they never ghost over it. */
 ::view-transition-old(*):only-child {
